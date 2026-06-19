@@ -1,0 +1,1986 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>STUDIO T CONCEPT · Agendamento</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f5f2eb;
+            color: #3a3530;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+        }
+        .app {
+            max-width: 480px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 48px 48px 32px 32px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.10), 0 10px 30px rgba(0, 0, 0, 0.06);
+            overflow: hidden;
+            position: relative;
+            border: 1px solid rgba(180, 150, 80, 0.25);
+        }
+
+        /* ===== HEADER ===== */
+        .header {
+            padding: 0;
+            background: #ffffff;
+            border-bottom: 1px solid rgba(180, 150, 80, 0.20);
+        }
+        .salon-banner {
+            width: 100%;
+            height: 160px;
+            background: #f0ebe3;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" preserveAspectRatio="none"><rect width="800" height="300" fill="%23f0ebe3"/><text x="50%" y="45%" font-family="Playfair Display, serif" font-size="32" fill="%23b8962e" text-anchor="middle" font-weight="600" letter-spacing="2">STUDIO T</text><text x="50%" y="63%" font-family="Playfair Display, serif" font-size="18" fill="%238a7a5a" text-anchor="middle" font-weight="500" letter-spacing="6">CONCEPT</text><text x="50%" y="80%" font-family="Inter, sans-serif" font-size="11" fill="%23b8962e" text-anchor="middle" font-weight="400" letter-spacing="4">CONCEITO EM BELEZA</text></svg>');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 48px 48px 0 0;
+            transition: .3s;
+        }
+        .salon-banner .overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(145deg, rgba(255,255,255,0.1) 0%, rgba(0,0,0,0.05) 100%);
+            border-radius: 48px 48px 0 0;
+        }
+        .salon-banner .badge-upload {
+            position: absolute;
+            bottom: 14px;
+            right: 18px;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(6px);
+            padding: 8px 18px 8px 14px;
+            border-radius: 40px;
+            font-size: 13px;
+            font-weight: 500;
+            color: #b8962e;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid rgba(180, 150, 80, 0.30);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+            cursor: pointer;
+            transition: .2s;
+            font-family: 'Inter', sans-serif;
+        }
+        .salon-banner .badge-upload:hover {
+            background: #ffffff;
+            border-color: #b8962e;
+            transform: scale(1.02);
+            box-shadow: 0 4px 20px rgba(180, 150, 80, 0.15);
+        }
+        .salon-banner .badge-upload i {
+            color: #b8962e;
+            font-size: 15px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 24px 14px;
+            background: #ffffff;
+        }
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+        }
+        .logo .logo-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #f0ebe3;
+            border: 2px solid #d4af37;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            flex-shrink: 0;
+            transition: .3s;
+        }
+        .logo .logo-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .logo .logo-avatar .logo-placeholder {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: #b8962e;
+            letter-spacing: 1px;
+        }
+        .logo .logo-avatar .upload-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.30);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: .25s;
+            color: #ffffff;
+            font-size: 18px;
+            cursor: pointer;
+        }
+        .logo .logo-avatar:hover .upload-overlay {
+            opacity: 1;
+        }
+        .logo .logo-avatar .upload-overlay i {
+            background: rgba(0,0,0,0.4);
+            padding: 6px;
+            border-radius: 50%;
+            backdrop-filter: blur(2px);
+        }
+        .logo .logo-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            font-size: 18px;
+            color: #b8962e;
+            line-height: 1.1;
+            letter-spacing: 0px;
+        }
+        .logo .logo-text h1 span {
+            font-size: 13px;
+            font-weight: 400;
+            letter-spacing: 2px;
+            color: #8a7a5a;
+        }
+        .logo .logo-text .subtitle {
+            font-size: 9px;
+            color: #8a7a5a;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            display: block;
+            font-weight: 500;
+        }
+        .header-actions {
+            display: flex;
+            gap: 6px;
+        }
+        .header-actions button {
+            background: #f5f2eb;
+            border: 1px solid rgba(180, 150, 80, 0.15);
+            font-size: 18px;
+            color: #5a5040;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: .2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .header-actions button:hover {
+            background: #ede8df;
+            border-color: #b8962e;
+            color: #b8962e;
+        }
+        .badge {
+            position: relative;
+        }
+        .badge::after {
+            content: '';
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            width: 8px;
+            height: 8px;
+            background: #b8962e;
+            border-radius: 50%;
+            border: 2px solid #ffffff;
+        }
+        .logo-photo-input {
+            display: none;
+        }
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            font-size: 32px;
+            box-shadow: 0 6px 30px rgba(37, 211, 102, 0.35);
+            cursor: pointer;
+            transition: .25s;
+            z-index: 150;
+            border: none;
+            text-decoration: none;
+        }
+        .whatsapp-float:hover {
+            transform: scale(1.08);
+            box-shadow: 0 8px 40px rgba(37, 211, 102, 0.45);
+        }
+        .whatsapp-float i {
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+        }
+
+        /* ===== CONTEÚDO ===== */
+        .content {
+            padding: 20px 24px 24px;
+            background: #ffffff;
+        }
+
+        /* ===== TABS ===== */
+        .tabs {
+            display: flex;
+            gap: 6px;
+            background: #f5f2eb;
+            border-radius: 60px;
+            padding: 6px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(180, 150, 80, 0.10);
+        }
+        .tab-btn {
+            flex: 1;
+            border: none;
+            background: transparent;
+            padding: 10px 0;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 14px;
+            color: #8a7a5a;
+            cursor: pointer;
+            transition: .25s;
+            font-family: 'Inter', sans-serif;
+        }
+        .tab-btn i {
+            margin-right: 6px;
+        }
+        .tab-btn.active {
+            background: #b8962e;
+            color: #ffffff;
+            box-shadow: 0 4px 20px rgba(184, 150, 46, 0.20);
+        }
+        .panel {
+            display: none;
+            animation: fade .35s ease;
+        }
+        .panel.active {
+            display: block;
+        }
+        @keyframes fade {
+            0% { opacity: 0; transform: translateY(14px) }
+            100% { opacity: 1; transform: translateY(0) }
+        }
+
+        /* ===== STEP INDICATOR ===== */
+        .step-indicator {
+            display: flex;
+            align-items: center;
+            margin-bottom: 28px;
+            padding: 0 4px;
+        }
+        .step-dot {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            font-size: 10px;
+            font-weight: 500;
+            color: #8a7a5a;
+            flex: 1;
+            position: relative;
+        }
+        .step-dot .circle {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #f5f2eb;
+            border: 2px solid #d4c9b8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 13px;
+            color: #8a7a5a;
+            transition: .3s;
+        }
+        .step-dot.active .circle {
+            background: #b8962e;
+            border-color: #b8962e;
+            color: #ffffff;
+            box-shadow: 0 6px 20px rgba(184, 150, 46, 0.25);
+        }
+        .step-dot.done .circle {
+            background: #b8962e;
+            border-color: #b8962e;
+            color: #ffffff;
+        }
+        .step-dot.active .label {
+            color: #b8962e;
+            font-weight: 600;
+        }
+        .step-line {
+            flex: 1;
+            height: 2px;
+            background: #e8e1d6;
+            margin: 0 4px 18px 4px;
+            border-radius: 4px;
+            transition: .3s;
+        }
+        .step-line.done {
+            background: #b8962e;
+        }
+        .step-content {
+            display: none;
+        }
+        .step-content.active {
+            display: block;
+        }
+
+        /* ===== SERVIÇOS AGRUPADOS ===== */
+        .service-category {
+            margin-bottom: 12px;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid #e8e1d6;
+            transition: .3s;
+            background: #ffffff;
+        }
+        .service-category.active {
+            border-color: #b8962e;
+        }
+        .category-header {
+            background: #faf8f5;
+            padding: 14px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: .2s;
+            user-select: none;
+        }
+        .category-header:hover {
+            background: #f5f2eb;
+        }
+        .category-header .title {
+            font-weight: 600;
+            font-size: 15px;
+            color: #3a3530;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .category-header .title i {
+            color: #b8962e;
+            font-size: 18px;
+            width: 24px;
+            text-align: center;
+        }
+        .category-header .arrow {
+            color: #b8962e;
+            transition: .3s;
+            font-size: 14px;
+        }
+        .service-category.open .category-header .arrow {
+            transform: rotate(180deg);
+        }
+        .category-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height .4s ease;
+            background: #ffffff;
+        }
+        .service-category.open .category-body {
+            max-height: 600px;
+        }
+        .category-body .service-item {
+            padding: 12px 18px 12px 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #f0ebe3;
+            cursor: pointer;
+            transition: .2s;
+        }
+        .category-body .service-item:last-child {
+            border-bottom: none;
+        }
+        .category-body .service-item:hover {
+            background: #faf8f5;
+        }
+        .category-body .service-item.selected {
+            background: rgba(184, 150, 46, 0.08);
+            border-left: 3px solid #b8962e;
+        }
+        .category-body .service-item .name {
+            font-size: 14px;
+            color: #3a3530;
+        }
+        .category-body .service-item .price {
+            font-size: 14px;
+            color: #b8962e;
+            font-weight: 600;
+        }
+        .category-body .service-item .duration {
+            font-size: 11px;
+            color: #8a7a5a;
+            margin-left: 8px;
+        }
+
+        /* ===== PROFISSIONAIS ===== */
+        .pros-grid {
+            display: flex;
+            gap: 16px;
+            overflow-x: auto;
+            padding-bottom: 12px;
+            margin-bottom: 16px;
+            scrollbar-width: none;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .pros-grid::-webkit-scrollbar {
+            display: none;
+        }
+        .pro-card {
+            flex: 0 0 110px;
+            text-align: center;
+            cursor: pointer;
+            padding: 14px 8px;
+            border-radius: 20px;
+            background: #faf8f5;
+            border: 2px solid transparent;
+            transition: .25s;
+            position: relative;
+        }
+        .pro-card.selected {
+            border-color: #b8962e;
+            background: #ffffff;
+            box-shadow: 0 4px 16px rgba(184, 150, 46, 0.10);
+        }
+        .pro-card .avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: #e8e1d6;
+            margin: 0 auto 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 22px;
+            color: #8a7a5a;
+            overflow: hidden;
+            position: relative;
+            transition: .3s;
+            border: 2px solid #d4c9b8;
+        }
+        .pro-card.selected .avatar {
+            border-color: #b8962e;
+        }
+        .pro-card .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .pro-card .avatar .avatar-emoji {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+            font-size: 26px;
+        }
+        .pro-card .avatar .upload-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.30);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: .25s;
+            color: #ffffff;
+            font-size: 18px;
+            cursor: pointer;
+        }
+        .pro-card .avatar:hover .upload-overlay {
+            opacity: 1;
+        }
+        .pro-card .avatar .upload-overlay i {
+            background: rgba(0,0,0,0.3);
+            padding: 6px;
+            border-radius: 50%;
+            backdrop-filter: blur(2px);
+        }
+        .pro-card .name {
+            font-size: 13px;
+            font-weight: 600;
+            color: #3a3530;
+        }
+        .pro-card .specialty {
+            font-size: 10px;
+            color: #8a7a5a;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+        .pro-photo-input {
+            display: none;
+        }
+
+        /* ===== CALENDÁRIO ===== */
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+        .calendar-header .month {
+            font-weight: 600;
+            font-size: 16px;
+            color: #3a3530;
+        }
+        .calendar-header button {
+            background: #f5f2eb;
+            border: 1px solid rgba(180, 150, 80, 0.15);
+            font-size: 18px;
+            color: #8a7a5a;
+            padding: 4px 10px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: .2s;
+        }
+        .calendar-header button:hover {
+            color: #b8962e;
+            border-color: #b8962e;
+        }
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 4px;
+            margin-bottom: 16px;
+        }
+        .calendar-grid .day-label {
+            text-align: center;
+            font-size: 11px;
+            font-weight: 600;
+            color: #8a7a5a;
+            padding: 6px 0;
+        }
+        .calendar-grid .day {
+            text-align: center;
+            padding: 8px 0;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #3a3530;
+            cursor: pointer;
+            transition: .2s;
+            background: transparent;
+        }
+        .calendar-grid .day:hover {
+            background: #f5f2eb;
+        }
+        .calendar-grid .day.selected {
+            background: #b8962e;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(184, 150, 46, 0.25);
+        }
+        .calendar-grid .day.other-month {
+            color: #c4b8a8;
+        }
+        .calendar-grid .day.disabled {
+            color: #e0d9ce;
+            cursor: default;
+            pointer-events: none;
+        }
+
+        /* ===== HORÁRIOS ===== */
+        .time-slots {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 16px 0 20px;
+        }
+        .time-slot {
+            padding: 10px 18px;
+            border-radius: 60px;
+            background: #f5f2eb;
+            font-weight: 500;
+            font-size: 14px;
+            color: #3a3530;
+            cursor: pointer;
+            transition: .2s;
+            border: 2px solid transparent;
+        }
+        .time-slot:hover {
+            background: #ede8df;
+            border-color: rgba(184, 150, 46, 0.2);
+        }
+        .time-slot.selected {
+            background: #b8962e;
+            color: #ffffff;
+            border-color: #b8962e;
+            box-shadow: 0 4px 14px rgba(184, 150, 46, 0.20);
+        }
+        .time-slot.unavailable {
+            opacity: .25;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
+        /* ===== FORMULÁRIO ===== */
+        .form-group {
+            margin-bottom: 16px;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 500;
+            font-size: 13px;
+            color: #8a7a5a;
+            margin-bottom: 4px;
+        }
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 2px solid #e8e1d6;
+            border-radius: 16px;
+            font-size: 14px;
+            font-family: 'Inter', sans-serif;
+            background: #faf8f5;
+            transition: .2s;
+            color: #3a3530;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #b8962e;
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(184, 150, 46, 0.06);
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 70px;
+        }
+
+        /* ===== PAGAMENTO ===== */
+        .payment-methods {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+        .payment-option {
+            background: #faf8f5;
+            border: 2px solid #e8e1d6;
+            border-radius: 16px;
+            padding: 16px 18px;
+            cursor: pointer;
+            transition: .25s;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        .payment-option:hover {
+            border-color: rgba(184, 150, 46, 0.3);
+        }
+        .payment-option.selected {
+            border-color: #b8962e;
+            background: #ffffff;
+            box-shadow: 0 4px 16px rgba(184, 150, 46, 0.06);
+        }
+        .payment-option .icon {
+            font-size: 28px;
+            color: #8a7a5a;
+            width: 40px;
+            text-align: center;
+        }
+        .payment-option.selected .icon {
+            color: #b8962e;
+        }
+        .payment-option .info {
+            flex: 1;
+        }
+        .payment-option .info .title {
+            font-weight: 600;
+            font-size: 15px;
+            color: #3a3530;
+        }
+        .payment-option .info .sub {
+            font-size: 12px;
+            color: #8a7a5a;
+        }
+        .payment-option .radio {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid #d4c9b8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: .2s;
+        }
+        .payment-option.selected .radio {
+            border-color: #b8962e;
+        }
+        .payment-option .radio .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: transparent;
+            transition: .2s;
+        }
+        .payment-option.selected .radio .dot {
+            background: #b8962e;
+        }
+
+        .pix-box {
+            background: #faf8f5;
+            border-radius: 24px;
+            padding: 24px 20px;
+            text-align: center;
+            border: 2px solid #e8e1d6;
+            margin-bottom: 20px;
+            transition: .2s;
+        }
+        .pix-box.active {
+            border-color: #b8962e;
+        }
+        .pix-box .pix-icon {
+            font-size: 48px;
+            color: #b8962e;
+            margin-bottom: 8px;
+        }
+        .pix-box .pix-title {
+            font-weight: 700;
+            font-size: 20px;
+            color: #3a3530;
+        }
+        .pix-box .pix-key {
+            background: #ffffff;
+            padding: 12px 16px;
+            border-radius: 16px;
+            font-size: 18px;
+            font-weight: 600;
+            color: #b8962e;
+            letter-spacing: 1px;
+            margin: 12px 0;
+            border: 2px solid #e8e1d6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            word-break: break-all;
+        }
+        .pix-box .pix-key .copy-btn {
+            background: #b8962e;
+            border: none;
+            color: #ffffff;
+            padding: 6px 16px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .2s;
+            font-family: 'Inter', sans-serif;
+        }
+        .pix-box .pix-key .copy-btn:hover {
+            background: #a8852a;
+            transform: scale(1.02);
+        }
+        .pix-box .pix-instruction {
+            font-size: 14px;
+            color: #8a7a5a;
+            margin-top: 6px;
+        }
+        .pix-box .pix-instruction i {
+            color: #b8962e;
+            margin-right: 4px;
+        }
+        .pix-box .pix-qr-placeholder {
+            width: 120px;
+            height: 120px;
+            background: #ffffff;
+            border-radius: 16px;
+            margin: 12px auto 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #e8e1d6;
+            color: #8a7a5a;
+            font-size: 14px;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .pix-box .pix-qr-placeholder i {
+            font-size: 36px;
+            color: #b8962e;
+        }
+        .pix-box .pix-qr-placeholder small {
+            font-size: 11px;
+            color: #8a7a5a;
+        }
+        .pix-box .pix-recipient {
+            font-size: 13px;
+            color: #8a7a5a;
+            margin-top: 4px;
+            font-weight: 500;
+        }
+
+        .card-form {
+            display: none;
+            background: #faf8f5;
+            border-radius: 24px;
+            padding: 20px;
+            border: 2px solid #e8e1d6;
+            margin-bottom: 20px;
+        }
+        .card-form.active {
+            display: block;
+            border-color: #b8962e;
+        }
+        .card-form .form-row {
+            display: flex;
+            gap: 12px;
+        }
+        .card-form .form-row .form-group {
+            flex: 1;
+        }
+        .card-form .form-group {
+            margin-bottom: 12px;
+        }
+        .card-form .form-group label {
+            display: block;
+            font-weight: 500;
+            font-size: 12px;
+            color: #8a7a5a;
+            margin-bottom: 4px;
+        }
+        .card-form .form-group input {
+            width: 100%;
+            padding: 12px 14px;
+            border: 2px solid #e8e1d6;
+            border-radius: 12px;
+            font-size: 14px;
+            font-family: 'Inter', sans-serif;
+            background: #ffffff;
+            transition: .2s;
+            color: #3a3530;
+        }
+        .card-form .form-group input:focus {
+            outline: none;
+            border-color: #b8962e;
+            box-shadow: 0 0 0 4px rgba(184, 150, 46, 0.06);
+        }
+        .card-form .card-brand {
+            display: flex;
+            gap: 8px;
+            justify-content: flex-end;
+            margin-bottom: 8px;
+        }
+        .card-form .card-brand i {
+            font-size: 24px;
+            color: #8a7a5a;
+        }
+
+        /* ===== BOTÕES ===== */
+        .btn-primary {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 60px;
+            background: linear-gradient(135deg, #c4a04a, #b8962e);
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 16px;
+            font-family: 'Inter', sans-serif;
+            cursor: pointer;
+            transition: .3s;
+            box-shadow: 0 8px 28px rgba(184, 150, 46, 0.20);
+            letter-spacing: .3px;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 36px rgba(184, 150, 46, 0.30);
+        }
+        .btn-primary:active {
+            transform: scale(.97);
+        }
+        .btn-secondary {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid #e8e1d6;
+            border-radius: 60px;
+            background: transparent;
+            font-weight: 600;
+            font-size: 15px;
+            color: #8a7a5a;
+            cursor: pointer;
+            transition: .2s;
+            font-family: 'Inter', sans-serif;
+        }
+        .btn-secondary:hover {
+            background: #f5f2eb;
+            border-color: #b8962e;
+            color: #b8962e;
+        }
+        .flex-between {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+        .hidden {
+            display: none !important;
+        }
+
+        /* ===== LISTA DE AGENDAMENTOS ===== */
+        .appointment-item {
+            background: #faf8f5;
+            border-radius: 20px;
+            padding: 16px 18px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 4px solid #b8962e;
+            transition: .2s;
+        }
+        .appointment-item .info .service {
+            font-weight: 600;
+            font-size: 15px;
+            color: #3a3530;
+        }
+        .appointment-item .info .meta {
+            font-size: 13px;
+            color: #8a7a5a;
+            margin-top: 2px;
+        }
+        .appointment-item .info .meta i {
+            margin-right: 4px;
+            color: #b8962e;
+        }
+        .appointment-item .actions button {
+            background: none;
+            border: none;
+            color: #8a7a5a;
+            font-size: 18px;
+            cursor: pointer;
+            padding: 6px 8px;
+            border-radius: 30px;
+            transition: .2s;
+        }
+        .appointment-item .actions button:hover {
+            color: #c0392b;
+            background: rgba(192, 57, 43, 0.08);
+        }
+        .empty-state {
+            text-align: center;
+            padding: 40px 0;
+            color: #8a7a5a;
+        }
+        .empty-state i {
+            font-size: 48px;
+            margin-bottom: 12px;
+            color: #d4c9b8;
+        }
+        .empty-state .btn-secondary {
+            max-width: 180px;
+            margin: 12px auto 0;
+        }
+
+        /* ===== OVERLAY CONFIRMAÇÃO ===== */
+        .confirmation-overlay {
+            display: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.97);
+            backdrop-filter: blur(8px);
+            z-index: 100;
+            border-radius: 48px 48px 32px 32px;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 40px 32px;
+            text-align: center;
+        }
+        .confirmation-overlay.show {
+            display: flex;
+            animation: fade .4s ease;
+        }
+        .confirmation-overlay .check {
+            font-size: 64px;
+            color: #b8962e;
+            background: rgba(184, 150, 46, 0.08);
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            border: 2px solid rgba(184, 150, 46, 0.20);
+        }
+        .confirmation-overlay h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            color: #3a3530;
+        }
+        .confirmation-overlay p {
+            color: #8a7a5a;
+            font-size: 15px;
+            max-width: 280px;
+            margin: 0 auto 20px;
+        }
+        .confirmation-overlay .btn-primary {
+            max-width: 220px;
+            margin: 0 auto;
+        }
+
+        /* ===== TOAST ===== */
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #ffffff;
+            color: #b8962e;
+            padding: 12px 24px;
+            border-radius: 60px;
+            font-weight: 500;
+            font-size: 14px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            z-index: 200;
+            opacity: 0;
+            transition: .3s;
+            pointer-events: none;
+            border: 1px solid rgba(184, 150, 46, 0.20);
+        }
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* ===== RESPONSIVO ===== */
+        @media (max-width:420px) {
+            .header-content {
+                padding: 10px 18px 12px;
+            }
+            .content {
+                padding: 16px 18px 20px;
+            }
+            .pro-card {
+                flex: 0 0 90px;
+                padding: 10px 4px;
+            }
+            .pro-card .avatar {
+                width: 50px;
+                height: 50px;
+                font-size: 18px;
+            }
+            .step-dot .label {
+                font-size: 8px;
+            }
+            .pix-box .pix-key {
+                font-size: 15px;
+                padding: 10px 12px;
+            }
+            .salon-banner {
+                height: 120px;
+            }
+            .card-form .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            .category-body .service-item {
+                padding: 10px 14px 10px 36px;
+                flex-wrap: wrap;
+                gap: 4px;
+            }
+            .category-body .service-item .name {
+                font-size: 13px;
+            }
+            .category-body .service-item .price {
+                font-size: 13px;
+            }
+            .logo .logo-avatar {
+                width: 40px;
+                height: 40px;
+            }
+            .logo .logo-text h1 {
+                font-size: 15px;
+            }
+            .logo .logo-text h1 span {
+                font-size: 11px;
+            }
+            .logo .logo-text .subtitle {
+                font-size: 8px;
+                letter-spacing: 2px;
+            }
+            .whatsapp-float {
+                width: 50px;
+                height: 50px;
+                font-size: 26px;
+                bottom: 20px;
+                right: 20px;
+            }
+            .toast {
+                bottom: 80px;
+            }
+            .pros-grid {
+                justify-content: flex-start;
+                flex-wrap: nowrap;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app" id="app">
+        <!-- HEADER -->
+        <header class="header">
+            <div class="salon-banner" id="salonBanner">
+                <div class="overlay"></div>
+                <div class="badge-upload" id="salonUploadBtn" title="Clique para adicionar foto do salão">
+                    <i class="fas fa-camera"></i> Adicionar foto
+                    <input type="file" accept="image/*" style="display:none" id="salonPhotoInput" />
+                </div>
+            </div>
+            <div class="header-content">
+                <div class="logo" id="logoContainer">
+                    <div class="logo-avatar" id="logoAvatar">
+                        <div class="logo-placeholder">ST</div>
+                        <div class="upload-overlay" id="logoUploadOverlay">
+                            <i class="fas fa-camera"></i>
+                        </div>
+                        <input type="file" accept="image/*" class="logo-photo-input" id="logoPhotoInput" />
+                    </div>
+                    <div class="logo-text">
+                        <h1>STUDIO T <span>CONCEPT</span></h1>
+                        <span class="subtitle">Conceito em Beleza</span>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button onclick="switchTab('appointments')" aria-label="Meus agendamentos"><i class="fas fa-calendar-check"></i></button>
+                    <button class="badge" onclick="switchTab('appointments')" aria-label="Notificações"><i class="fas fa-bell"></i></button>
+                </div>
+            </div>
+        </header>
+
+        <!-- CONTEÚDO -->
+        <div class="content">
+            <!-- TABS -->
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="booking" onclick="switchTab('booking')"><i class="fas fa-spa"></i> Agendar</button>
+                <button class="tab-btn" data-tab="appointments" onclick="switchTab('appointments')"><i class="fas fa-list-ul"></i> Meus</button>
+            </div>
+
+            <!-- PAINEL AGENDAR -->
+            <div class="panel active" id="panel-booking">
+                <!-- Step Indicator -->
+                <div class="step-indicator" id="stepIndicator">
+                    <div class="step-dot active" data-step="1"><div class="circle">1</div><span class="label">Serviço</span></div>
+                    <div class="step-line" id="line1"></div>
+                    <div class="step-dot" data-step="2"><div class="circle">2</div><span class="label">Profissional</span></div>
+                    <div class="step-line" id="line2"></div>
+                    <div class="step-dot" data-step="3"><div class="circle">3</div><span class="label">Data & Hora</span></div>
+                    <div class="step-line" id="line3"></div>
+                    <div class="step-dot" data-step="4"><div class="circle">4</div><span class="label">Cliente</span></div>
+                    <div class="step-line" id="line4"></div>
+                    <div class="step-dot" data-step="5"><div class="circle">5</div><span class="label">Pagamento</span></div>
+                </div>
+
+                <!-- Step 1 - Serviços com categorias -->
+                <div class="step-content active" data-step="1">
+                    <h3 style="font-size:18px; font-weight:600; margin-bottom:12px; color:#3a3530;">Escolha seu serviço</h3>
+                    <div id="serviceContainer"></div>
+                    <button class="btn-primary" onclick="goStep(2)" id="continueBtn" style="margin-top:8px;">Continuar <i class="fas fa-arrow-right" style="margin-left:8px;"></i></button>
+                </div>
+
+                <!-- Step 2 - Profissionais -->
+                <div class="step-content" data-step="2">
+                    <h3 style="font-size:18px; font-weight:600; margin-bottom:12px; color:#3a3530;">Escolha seu profissional</h3>
+                    <p style="font-size:12px; color:#8a7a5a; margin-bottom:12px;">Clique na foto para adicionar uma imagem da galeria</p>
+                    <div class="pros-grid" id="prosGrid"></div>
+                    <div class="flex-between">
+                        <button class="btn-secondary" style="flex:1;" onclick="goStep(1)"><i class="fas fa-arrow-left" style="margin-right:8px;"></i> Voltar</button>
+                        <button class="btn-primary" style="flex:1;" onclick="goStep(3)">Continuar <i class="fas fa-arrow-right" style="margin-left:8px;"></i></button>
+                    </div>
+                </div>
+
+                <!-- Step 3 - Data e Hora -->
+                <div class="step-content" data-step="3">
+                    <h3 style="font-size:18px; font-weight:600; margin-bottom:8px; color:#3a3530;">Escolha data e horário</h3>
+                    <div class="calendar-header">
+                        <button onclick="changeMonth(-1)"><i class="fas fa-chevron-left"></i></button>
+                        <span class="month" id="currentMonthLabel">Janeiro 2026</span>
+                        <button onclick="changeMonth(1)"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                    <div class="calendar-grid" id="calendarGrid"></div>
+                    <div style="font-weight:500; font-size:14px; color:#8a7a5a; margin-bottom:4px;">Horários disponíveis</div>
+                    <div class="time-slots" id="timeSlots"></div>
+                    <div class="flex-between">
+                        <button class="btn-secondary" style="flex:1;" onclick="goStep(2)"><i class="fas fa-arrow-left" style="margin-right:8px;"></i> Voltar</button>
+                        <button class="btn-primary" style="flex:1;" onclick="goStep(4)">Continuar <i class="fas fa-arrow-right" style="margin-left:8px;"></i></button>
+                    </div>
+                </div>
+
+                <!-- Step 4 - Cliente -->
+                <div class="step-content" data-step="4">
+                    <h3 style="font-size:18px; font-weight:600; margin-bottom:12px; color:#3a3530;">Seus dados</h3>
+                    <div class="form-group"><label>Nome completo</label><input type="text" id="clientName" placeholder="Ex: Ana Silva" /></div>
+                    <div class="form-group"><label>Telefone</label><input type="tel" id="clientPhone" placeholder="(11) 99999-9999" /></div>
+                    <div class="form-group"><label>E-mail</label><input type="email" id="clientEmail" placeholder="ana@email.com" /></div>
+                    <div class="form-group"><label>Observações (opcional)</label><textarea id="clientNotes" placeholder="Alguma preferência?"></textarea></div>
+                    <div class="flex-between">
+                        <button class="btn-secondary" style="flex:1;" onclick="goStep(3)"><i class="fas fa-arrow-left" style="margin-right:8px;"></i> Voltar</button>
+                        <button class="btn-primary" style="flex:1;" onclick="goStep(5)">Continuar <i class="fas fa-arrow-right" style="margin-left:8px;"></i></button>
+                    </div>
+                </div>
+
+                <!-- Step 5 – Pagamento -->
+                <div class="step-content" data-step="5">
+                    <h3 style="font-size:18px; font-weight:600; margin-bottom:12px; color:#3a3530;">Forma de Pagamento</h3>
+                    
+                    <div class="payment-methods">
+                        <div class="payment-option selected" data-method="pix" onclick="selectPayment('pix')">
+                            <div class="icon"><i class="fas fa-qrcode"></i></div>
+                            <div class="info">
+                                <div class="title">PIX</div>
+                                <div class="sub">Pagamento instantâneo</div>
+                            </div>
+                            <div class="radio"><div class="dot"></div></div>
+                        </div>
+                        <div class="payment-option" data-method="card" onclick="selectPayment('card')">
+                            <div class="icon"><i class="fas fa-credit-card"></i></div>
+                            <div class="info">
+                                <div class="title">Cartão de Crédito</div>
+                                <div class="sub">Parcelado em até 6x</div>
+                            </div>
+                            <div class="radio"><div class="dot"></div></div>
+                        </div>
+                        <div class="payment-option" data-method="debit" onclick="selectPayment('debit')">
+                            <div class="icon"><i class="fas fa-credit-card"></i></div>
+                            <div class="info">
+                                <div class="title">Cartão de Débito</div>
+                                <div class="sub">Pagamento à vista</div>
+                            </div>
+                            <div class="radio"><div class="dot"></div></div>
+                        </div>
+                    </div>
+
+                    <div class="pix-box active" id="pixBox">
+                        <div class="pix-icon"><i class="fas fa-qrcode"></i></div>
+                        <div class="pix-title">Pague com PIX</div>
+                        <div class="pix-key" id="pixKeyDisplay">
+                            <span id="pixKeyText">(22) 98103-2314</span>
+                            <button class="copy-btn" onclick="copyPixKey()"><i class="fas fa-copy"></i> Copiar</button>
+                        </div>
+                        <div class="pix-recipient" id="pixRecipient">Recebedor: Thiago Lima</div>
+                        <div class="pix-instruction">
+                            <i class="fas fa-check-circle"></i> Copie a chave e pague no seu app bancário
+                        </div>
+                        <div class="pix-qr-placeholder">
+                            <i class="fas fa-qrcode"></i>
+                            <small>QR Code PIX</small>
+                        </div>
+                    </div>
+
+                    <div class="card-form" id="cardForm">
+                        <div class="card-brand">
+                            <i class="fab fa-cc-visa"></i>
+                            <i class="fab fa-cc-mastercard"></i>
+                            <i class="fab fa-cc-amex"></i>
+                            <i class="fab fa-cc-elocity"></i>
+                        </div>
+                        <div class="form-group">
+                            <label>Número do cartão</label>
+                            <input type="text" placeholder="0000 0000 0000 0000" maxlength="19" />
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Validade</label>
+                                <input type="text" placeholder="MM/AA" maxlength="5" />
+                            </div>
+                            <div class="form-group">
+                                <label>CVV</label>
+                                <input type="text" placeholder="123" maxlength="4" />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Nome no cartão</label>
+                            <input type="text" placeholder="Como está no cartão" />
+                        </div>
+                        <div class="form-group">
+                            <label>Parcelas</label>
+                            <input type="text" placeholder="1x de R$ 80,00" />
+                        </div>
+                    </div>
+
+                    <p style="font-size:13px; color:#8a7a5a; text-align:center; margin-bottom:16px;">
+                        <i class="fas fa-lock" style="margin-right:4px;"></i>
+                        Pagamento seguro. Após confirmar, seu horário será reservado.
+                    </p>
+                    <div class="flex-between">
+                        <button class="btn-secondary" style="flex:1;" onclick="goStep(4)"><i class="fas fa-arrow-left" style="margin-right:8px;"></i> Voltar</button>
+                        <button class="btn-primary" style="flex:1;" onclick="confirmBooking()">Confirmar <i class="fas fa-check" style="margin-left:8px;"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PAINEL MEUS AGENDAMENTOS -->
+            <div class="panel" id="panel-appointments">
+                <div class="flex-between" style="margin-bottom:16px;">
+                    <h3 style="font-size:18px; font-weight:600; color:#3a3530;">Meus agendamentos</h3>
+                    <span style="font-size:13px; color:#8a7a5a;" id="appointmentCount">0</span>
+                </div>
+                <div id="appointmentList"><div class="empty-state"><i class="fas fa-calendar-plus"></i><p>Nenhum agendamento ainda.</p><button class="btn-secondary" onclick="switchTab('booking')">Agendar agora</button></div></div>
+            </div>
+        </div>
+
+        <!-- OVERLAY CONFIRMAÇÃO -->
+        <div class="confirmation-overlay" id="confirmationOverlay">
+            <div class="check"><i class="fas fa-check"></i></div>
+            <h2>Agendado!</h2>
+            <p id="confirmationText">Seu horário foi reservado com sucesso.</p>
+            <button class="btn-primary" onclick="closeConfirmation()">Ver meus agendamentos</button>
+        </div>
+
+        <!-- TOAST -->
+        <div class="toast" id="toast"></div>
+    </div>
+
+    <!-- BOTÃO WHATSAPP FLUTUANTE -->
+    <a href="https://wa.me/5522981032314?text=Olá%20Studio%20T%20Concept!%20Gostaria%20de%20mais%20informações%20sobre%20os%20serviços." 
+       class="whatsapp-float" 
+       target="_blank" 
+       rel="noopener noreferrer"
+       aria-label="Fale conosco no WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+        // ========== DADOS ==========
+        const SERVICE_CATEGORIES = [
+            {
+                id: 'corte',
+                icon: 'fa-cut',
+                name: 'Corte',
+                items: [
+                    { id: 'corte', name: 'Corte', price: 'R$ 80', duration: '45min' }
+                ]
+            },
+            {
+                id: 'progressiva',
+                icon: 'fa-wind',
+                name: 'Progressiva',
+                items: [
+                    { id: 'retoque_raiz', name: 'Retoque de Raiz', price: 'R$ 220', duration: '1h30' },
+                    { id: 'cabelo_todo', name: 'Cabelo Todo', price: 'R$ 350', duration: '2h30' }
+                ]
+            },
+            {
+                id: 'mechas',
+                icon: 'fa-palette',
+                name: 'Mechas',
+                items: [
+                    { id: 'morena_iluminada', name: 'Morena Iluminada', price: 'R$ 420', duration: '2h' },
+                    { id: 'correcoes_cor', name: 'Correções de Cor', price: 'R$ 750', duration: '3h' }
+                ]
+            },
+            {
+                id: 'coloracao',
+                icon: 'fa-paint-brush',
+                name: 'Coloração',
+                items: [
+                    { id: 'coloracao_tudo', name: 'Coloração por Tudo', price: 'R$ 150', duration: '1h30' },
+                    { id: 'coloracao_salao', name: 'Salão Fornecendo Cor', price: 'R$ 150', duration: '1h30' },
+                    { id: 'coloracao_cliente', name: 'Cliente traz a Cor', price: 'R$ 85', duration: '1h' }
+                ]
+            },
+            {
+                id: 'manicure',
+                icon: 'fa-hand-sparkles',
+                name: 'Manicure & Pedicure',
+                items: [
+                    { id: 'manicure_pedicure', name: 'Manicure + Pedicure', price: 'R$ 60', duration: '1h20' }
+                ]
+            },
+            {
+                id: 'cronograma_capilar',
+                icon: 'fa-leaf',
+                name: 'Cronograma Capilar',
+                items: [
+                    { id: 'cronograma_4_passos', name: 'Cronograma com 4 Passos', price: 'R$ 380', duration: '2h', description: 'Nutrição, Hidratação, Reposição de Massa e Cauterização' },
+                    { id: 'cronograma_3_passos', name: 'Cronograma com 3 Passos', price: 'R$ 280', duration: '1h30', description: 'Hidratação, Nutrição e Reposição de Massa' }
+                ]
+            }
+        ];
+
+        // Lista plana para busca
+        const ALL_SERVICES = [];
+        SERVICE_CATEGORIES.forEach(cat => {
+            cat.items.forEach(item => {
+                ALL_SERVICES.push({
+                    ...item,
+                    categoryId: cat.id,
+                    categoryName: cat.name
+                });
+            });
+        });
+
+        const PROFESSIONALS = [
+            { id: 'thiago', name: 'Thiago Lima', specialty: 'Cabeleireiro', emoji: '✂️', pixKey: '(22) 98103-2314' },
+            { id: 'suane', name: 'Suane Lima', specialty: 'Nail Designer', emoji: '💅', pixKey: '(22) 99271-5559' },
+            { id: 'pro3', name: 'Profissional 3', specialty: 'Especialista', emoji: '👤', pixKey: '(22) 99999-9999' },
+            { id: 'pro4', name: 'Profissional 4', specialty: 'Especialista', emoji: '👤', pixKey: '(22) 99999-9999' }
+        ];
+
+        const TIME_SLOTS = ['09:00', '09:30', '10:00', '10:30', '11:00', '11:30', '13:00', '13:30', '14:00', '14:30', '15:00',
+            '15:30', '16:00', '16:30', '17:00', '17:30'
+        ];
+
+        const PIX_KEY_DEFAULT = '(22) 98103-2314';
+
+        // ========== ESTADO ==========
+        let state = {
+            step: 1,
+            selectedService: null,
+            selectedProfessional: null,
+            selectedDate: null,
+            selectedTime: null,
+            currentMonth: new Date().getMonth(),
+            currentYear: new Date().getFullYear(),
+            appointments: [],
+            professionalPhotos: {},
+            logoPhoto: null,
+            paymentMethod: 'pix',
+            openCategories: []
+        };
+
+        // ========== CARREGAR DADOS DO LOCALSTORAGE ==========
+        function loadFromStorage() {
+            try {
+                const savedAppointments = localStorage.getItem('studio_t_appointments');
+                state.appointments = savedAppointments ? JSON.parse(savedAppointments) : [];
+                
+                const savedPhotos = localStorage.getItem('studio_t_pro_photos');
+                state.professionalPhotos = savedPhotos ? JSON.parse(savedPhotos) : {};
+                
+                state.logoPhoto = localStorage.getItem('studio_t_logo_photo') || null;
+            } catch (e) {
+                console.warn('Erro ao carregar dados do localStorage:', e);
+                state.appointments = [];
+                state.professionalPhotos = {};
+                state.logoPhoto = null;
+            }
+        }
+
+        // ========== SALVAR DADOS NO LOCALSTORAGE ==========
+        function saveToStorage() {
+            try {
+                localStorage.setItem('studio_t_appointments', JSON.stringify(state.appointments));
+                localStorage.setItem('studio_t_pro_photos', JSON.stringify(state.professionalPhotos));
+                if (state.logoPhoto) {
+                    localStorage.setItem('studio_t_logo_photo', state.logoPhoto);
+                }
+            } catch (e) {
+                console.warn('Erro ao salvar dados no localStorage:', e);
+            }
+        }
+
+        // ========== HELPERS ==========
+        const $ = (s) => document.querySelector(s);
+        const $$ = (s) => document.querySelectorAll(s);
+
+        function showToast(msg) {
+            const t = $('#toast');
+            t.textContent = msg;
+            t.classList.add('show');
+            clearTimeout(t._timer);
+            t._timer = setTimeout(() => t.classList.remove('show'), 3000);
+        }
+
+        // ========== LOGO PHOTO ==========
+        function updateLogoPhoto() {
+            const avatar = document.getElementById('logoAvatar');
+            if (state.logoPhoto) {
+                avatar.innerHTML = `<img src="${state.logoPhoto}" alt="Studio T Logo" />
+                    <div class="upload-overlay" id="logoUploadOverlay">
+                        <i class="fas fa-camera"></i>
+                    </div>
+                    <input type="file" accept="image/*" class="logo-photo-input" id="logoPhotoInput" />`;
+            } else {
+                avatar.innerHTML = `<div class="logo-placeholder">ST</div>
+                    <div class="upload-overlay" id="logoUploadOverlay"><i class="fas fa-camera"></i></div>
+                    <input type="file" accept="image/*" class="logo-photo-input" id="logoPhotoInput" />`;
+            }
+            setupLogoUpload();
+        }
+
+        function setupLogoUpload() {
+            const input = document.getElementById('logoPhotoInput');
+            const overlay = document.getElementById('logoUploadOverlay');
+            if (overlay) {
+                overlay.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    document.getElementById('logoPhotoInput').click();
+                });
+            }
+            if (input) {
+                input.addEventListener('change', function(e) {
+                    const file = e.target.files[0];
+                    if (file) {
+                        const reader = new FileReader();
+                        reader.onload = function(ev) {
+                            state.logoPhoto = ev.target.result;
+                            saveToStorage();
+                            updateLogoPhoto();
+                            showToast('Logo do Studio atualizada!');
+                        };
+                        reader.readAsDataURL(file);
+                    }
+                    this.value = '';
+                });
+            }
+        }
+
+        // ========== RENDER SERVIÇOS ==========
+        function renderServices() {
+            const container = document.getElementById('serviceContainer');
+            container.innerHTML = SERVICE_CATEGORIES.map((cat, index) => {
+                const isOpen = state.openCategories.includes(cat.id);
+                const hasSelected = state.selectedService && cat.items.some(i => i.id === state.selectedService.id);
+                return `
+                    <div class="service-category ${isOpen ? 'open' : ''} ${hasSelected ? 'active' : ''}">
+                        <div class="category-header" onclick="toggleCategory('${cat.id}')">
+                            <div class="title">
+                                <i class="fas ${cat.icon}"></i>
+                                ${cat.name}
+                            </div>
+                            <span class="arrow"><i class="fas fa-chevron-down"></i></span>
+                        </div>
+                        <div class="category-body">
+                            ${cat.items.map(item => `
+                                <div class="service-item ${state.selectedService?.id === item.id ? 'selected' : ''}" onclick="selectService('${item.id}')">
+                                    <span class="name">${item.name} <span class="duration">${item.duration}</span></span>
+                                    <span class="price">${item.price}</span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function toggleCategory(catId) {
+            const idx = state.openCategories.indexOf(catId);
+            if (idx > -1) {
+                state.openCategories.splice(idx, 1);
+            } else {
+                state.openCategories.push(catId);
+            }
+            renderServices();
+        }
+
+        function selectService(id) {
+            const service = ALL_SERVICES.find(s => s.id === id);
+            if (service) {
+                state.selectedService = service;
+                renderServices();
+                if (!state.openCategories.includes(service.categoryId)) {
+                    state.openCategories.push(service.categoryId);
+                    renderServices();
+                }
+                showToast(`Serviço selecionado: ${service.name}`);
+            }
+        }
+
+        // ========== RENDER PROFISSIONAIS ==========
+        function renderProfessionals() {
+            const grid = $('#prosGrid');
+            grid.innerHTML = PROFESSIONALS.map(p => {
+                const photo = state.professionalPhotos[p.id] || '';
+                return `
+                    <div class="pro-card ${state.selectedProfessional?.id === p.id ? 'selected' : ''}" onclick="selectProfessional('${p.id}')">
+                        <div class="avatar" id="avatar-${p.id}">
+                            ${photo ? `<img src="${photo}" alt="${p.name}" />` : `<div class="avatar-emoji">${p.emoji}</div>`}
+                            <div class="upload-overlay" onclick="event.stopPropagation(); document.getElementById('proPhotoInput-${p.id}').click();">
+                                <i class="fas fa-camera"></i>
+                            </div>
+                            <input type="file" accept="image/*" class="pro-photo-input" id="proPhotoInput-${p.id}" data-proid="${p.id}" />
+                        </div>
+                        <div class="name">${p.name}</div>
+                        <div class="specialty">${p.specialty}</div>
+                    </div>
+                `;
+            }).join('');
+
+            document.querySelectorAll('.pro-photo-input').forEach(input => {
+                input.addEventListener('change', function(e) {
+                    const file = e.target.files[0];
+                    if (file) {
+                        const proId = this.dataset.proid;
+                        const reader = new FileReader();
+                        reader.onload = function(ev) {
+                            state.professionalPhotos[proId] = ev.target.result;
+                            saveToStorage();
+                            renderProfessionals();
+                            showToast('Foto do profissional atualizada!');
+                        };
+                        reader.readAsDataURL(file);
+                    }
+                    this.value = '';
+                });
+            });
+        }
+
+        // ========== RENDER CALENDÁRIO ==========
+        function renderCalendar() {
+            const { currentMonth, currentYear } = state;
+            const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+            const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+            const today = new Date();
+            const todayStr =
+                `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
+            const monthNames = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro',
+                'Novembro', 'Dezembro'
+            ];
+            $('#currentMonthLabel').textContent = `${monthNames[currentMonth]} ${currentYear}`;
+
+            let html = '';
+            ['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'].forEach(l => html += `<div class="day-label">${l}</div>`);
+            const prevMonthDays = new Date(currentYear, currentMonth, 0).getDate();
+            for (let i = firstDay - 1; i >= 0; i--) html += `<div class="day other-month">${prevMonthDays - i}</div>`;
+            for (let d = 1; d <= daysInMonth; d++) {
+                const dateStr =
+                    `${currentYear}-${String(currentMonth+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+                const isPast = dateStr < todayStr;
+                const isSelected = state.selectedDate === dateStr;
+                html +=
+                    `<div class="day${isPast ? ' disabled' : ''}${isSelected ? ' selected' : ''}" data-date="${dateStr}" onclick="selectDate('${dateStr}')">${d}</div>`;
+            }
+            $('#calendarGrid').innerHTML = html;
+            if (state.selectedDate && ![...document.querySelectorAll('.day:not(.other-month)')].some(el => el.dataset.date ===
+                    state.selectedDate)) state.selectedDate = null;
+            renderTimeSlots();
+        }
+
+        function renderTimeSlots() {
+            const booked = state.appointments.filter(a => a.date === state.selectedDate).map(a => a.time);
+            const slots = $('#timeSlots');
+            slots.innerHTML = TIME_SLOTS.map(t => `
+                <div class="time-slot ${booked.includes(t) ? 'unavailable' : ''} ${state.selectedTime === t ? 'selected' : ''}" onclick="selectTime('${t}')">${t}</div>
+            `).join('');
+        }
+
+        // ========== RENDER AGENDAMENTOS ==========
+        function renderAppointments() {
+            const list = state.appointments;
+            const container = $('#appointmentList');
+            const count = $('#appointmentCount');
+            if (list.length === 0) {
+                container.innerHTML =
+                    `<div class="empty-state"><i class="fas fa-calendar-plus"></i><p>Nenhum agendamento ainda.</p><button class="btn-secondary" onclick="switchTab('booking')">Agendar agora</button></div>`;
+                count.textContent = '0';
+                return;
+            }
+            const sorted = [...list].sort((a, b) => a.date.localeCompare(b.date) || a.time.localeCompare(b.time));
+            container.innerHTML = sorted.map(a => `
+                <div class="appointment-item">
+                    <div class="info">
+                        <div class="service">${a.service}</div>
+                        <div class="meta"><i class="fas fa-user"></i> ${a.professional} · <i class="fas fa-calendar-alt"></i> ${a.date.split('-').reverse().join('/')} <i class="fas fa-clock"></i> ${a.time}</div>
+                        <div class="meta" style="font-size:12px; color:#8a7a5a;"><i class="fas fa-user-circle"></i> ${a.client}</div>
+                    </div>
+                    <div class="actions"><button onclick="cancelAppointment(${a.id})"><i class="fas fa-trash-alt"></i></button></div>
+                </div>
+            `).join('');
+            count.textContent = list.length;
+        }
+
+        // ========== AÇÕES ==========
+        function selectProfessional(id) { state.selectedProfessional = PROFESSIONALS.find(p => p.id === id);
+            renderProfessionals();
+            updatePixInfo(); }
+
+        function selectDate(dateStr) {
+            if (dateStr <
+                `${new Date().getFullYear()}-${String(new Date().getMonth()+1).padStart(2,'0')}-${String(new Date().getDate()).padStart(2,'0')}`
+                ) return;
+            state.selectedDate = dateStr;
+            state.selectedTime = null;
+            renderCalendar();
+        }
+
+        function selectTime(time) {
+            if (state.selectedDate) {
+                const booked = state.appointments.filter(a => a.date === state.selectedDate).map(a => a.time);
+                if (booked.includes(time)) return;
+                state.selectedTime = time;
+                renderTimeSlots();
+            }
+        }
+
+        function changeMonth(delta) {
+            state.currentMonth += delta;
+            if (state.currentMonth < 0) { state.currentMonth = 11;
+                state.currentYear--; }
+            if (state.currentMonth > 11) { state.currentMonth = 0;
+                state.currentYear++; }
+            renderCalendar();
+        }
+
+        // ========== PAGAMENTO ==========
+        function selectPayment(method) {
+            state.paymentMethod = method;
+            document.querySelectorAll('.payment-option').forEach(el => {
+                el.classList.toggle('selected', el.dataset.method === method);
+            });
+            const pixBox = document.getElementById('pixBox');
+            const cardForm = document.getElementById('cardForm');
+            if (method === 'pix') {
+                pixBox.classList.add('active');
+                cardForm.classList.remove('active');
+            } else {
+                pixBox.classList.remove('active');
+                cardForm.classList.add('active');
+            }
+        }
+
+        function updatePixInfo() {
+            const pro = state.selectedProfessional;
+            const pixKeyText = $('#pixKeyText');
+            const pixRecipient = $('#pixRecipient');
+            if (pro) {
+                pixKeyText.textContent = pro.pixKey;
+                pixRecipient.textContent = `Recebedor: ${pro.name}`;
+            } else {
+                pixKeyText.textContent = PIX_KEY_DEFAULT;
+                pixRecipient.textContent = 'Recebedor: Thiago Lima';
+            }
+        }
+
+        function copyPixKey() {
+            const text = $('#pixKeyText').textContent.replace(/\s/g, '');
+            navigator.clipboard.writeText(text).then(() => {
+                showToast('Chave PIX copiada!');
+            }).catch(() => {
+                const input = document.createElement('input');
+                input.value = text;
+                document.body.appendChild(input);
+                input.select();
+                document.execCommand('copy');
+                document.body.removeChild(input);
+                showToast('Chave PIX copiada!');
+            });
+        }
+
+        // ========== NAVEGAÇÃO DE PASSOS ==========
+        function goStep(target) {
+            if (state.step === 1 && target === 2 && !state.selectedService) { showToast('Selecione um serviço.'); return; }
+            if (state.step === 2 && target === 3 && !state.selectedProfessional) { showToast('Selecione um profissional.');
+                return; }
+            if (state.step === 3 && target === 4 && (!state.selectedDate || !state.selectedTime)) { showToast(
+                    'Selecione uma data e horário.'); return; }
+            if (state.step === 4 && target === 5) {
+                const name = $('#clientName').value.trim();
+                const phone = $('#clientPhone').value.trim();
+                const email = $('#clientEmail').value.trim();
+                if (!name || !phone || !email) { showToast('Preencha nome, telefone e e-mail.'); return; }
+            }
+            state.step = target;
+            updateSteps();
+            if (target === 3) renderCalendar();
+            if (target === 5) updatePixInfo();
+            if (target === 4) {
+                const nameInput = $('#clientName');
+                if (!nameInput.value) nameInput.value = localStorage.getItem('studio_t_client_name') || '';
+            }
+        }
+
+        function updateSteps() {
+            const step = state.step;
+            document.querySelectorAll('.step-dot').forEach((dot, i) => {
+                const num = i + 1;
+                dot.classList.toggle('active', num === step);
+                dot.classList.toggle('done', num < step);
+            });
+            ['line1', 'line2', 'line3', 'line4'].forEach((id, i) => {
+                document.getElementById(id).classList.toggle('done', i + 1 < step);
+            });
+            document.querySelectorAll('.step-content').forEach(el => {
+                el.classList.toggle('active', parseInt(el.dataset.step) === step);
+            });
+        }
+
+        // ========== CONFIRMAR AGENDAMENTO ==========
+        function confirmBooking() {
+            const name = $('#clientName').value.trim();
+            const phone = $('#clientPhone').value.trim();
+            const email = $('#clientEmail').value.trim();
+            const notes = $('#clientNotes').value.trim();
+            if (!name || !phone || !email) { showToast('Preencha todos os dados.'); return; }
+            if (!state.selectedService || !state.selectedProfessional || !state.selectedDate || !state.selectedTime) {
+                showToast('Dados incompletos.');
+                return;
+            }
+
+            const paymentMethod = state.paymentMethod;
+            const methodName = paymentMethod === 'pix' ? 'PIX' : paymentMethod === 'card' ? 'Cartão de Crédito' :
+                'Cartão de Débito';
+
+            localStorage.setItem('studio_t_client_name', name);
+            const appointment = {
+                id: Date.now(),
+                service: state.selectedService.name,
+                professional: state.selectedProfessional.name,
+                date: state.selectedDate,
+                time: state.selectedTime,
+                client: name,
+                phone,
+                email,
+                notes,
+                payment: methodName,
+                createdAt: new Date().toISOString()
+            };
+            state.appointments.push(appointment);
+            saveToStorage();
+
+            const dateFormatted = state.selectedDate.split('-').reverse().join('/');
+            $('#confirmationText').textContent =
+                `${appointment.service} com ${appointment.professional} em ${dateFormatted} às ${appointment.time}. Pagamento via ${methodName} confirmado.`;
+            $('#confirmationOverlay').classList.add('show');
+
+            state.selectedTime = null;
+            state.selectedDate = null;
+            renderCalendar();
+            renderAppointments();
+        }
+
+        function closeConfirmation() {
+            $('#confirmationOverlay').classList.remove('show');
+            state.step = 1;
+            state.selectedService = null;
+            state.selectedProfessional = null;
+            state.selectedDate = null;
+            state.selectedTime = null;
+            $('#clientName').value = '';
+            $('#clientPhone').value = '';
+            $('#clientEmail').value = '';
+            $('#clientNotes').value = '';
+            renderServices();
+            renderProfessionals();
+            updateSteps();
+            switchTab('appointments');
+        }
+
+        function cancelAppointment(id) {
+            if (confirm('Cancelar este agendamento?')) {
+                state.appointments = state.appointments.filter(a => a.id !== id);
+                saveToStorage();
+                renderAppointments();
+                showToast('Agendamento cancelado.');
+            }
+        }
+
+        // ========== TABS ==========
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.tab === tab));
+            document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id === `panel-${tab}`));
+            if (tab === 'appointments') renderAppointments();
+            if (tab === 'booking') {
+                if (!state.selectedService && !state.selectedProfessional && !state.selectedDate) {
+                    state.step = 1;
+                    updateSteps();
+                    renderServices();
+                    renderProfessionals();
+                }
+            }
+        }
+
+        // ========== FOTO DO SALÃO ==========
+        document.getElementById('salonUploadBtn').addEventListener('click', function(e) {
+            e.stopPropagation();
+            document.getElementById('salonPhotoInput').click();
+        });
+
+        document.getElementById('salonPhotoInput').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(ev) {
+                    const banner = document.getElementById('salonBanner');
+                    banner.style.backgroundImage = `url(${ev.target.result})`;
+                    banner.style.backgroundSize = 'cover';
+                    banner.style.backgroundPosition = 'center';
+                    showToast('Foto do salão atualizada!');
+                };
+                reader.readAsDataURL(file);
+            }
+            e.target.value = '';
+        });
+
+        // ========== INIT ==========
+        function init() {
+            loadFromStorage();
+            updateLogoPhoto();
+            setupLogoUpload();
+
+            if (SERVICE_CATEGORIES.length > 0) {
+                state.openCategories.push(SERVICE_CATEGORIES[0].id);
+            }
+            renderServices();
+            renderProfessionals();
+            const today = new Date();
+            const tomorrow = new Date(today);
+            tomorrow.setDate(today.getDate() + 1);
+            state.currentMonth = tomorrow.getMonth();
+            state.currentYear = tomorrow.getFullYear();
+            state.selectedDate =
+                `${tomorrow.getFullYear()}-${String(tomorrow.getMonth()+1).padStart(2,'0')}-${String(tomorrow.getDate()).padStart(2,'0')}`;
+            renderCalendar();
+            updateSteps();
+            renderAppointments();
+            updatePixInfo();
+            selectPayment('pix');
+            
+            // Verifica se há dados salvos e exibe mensagem
+            if (state.appointments.length > 0) {
+                console.log(`📋 ${state.appointments.length} agendamentos carregados do localStorage`);
+            }
+        }
+        init();
+    </script>
+</body>
+</html>
